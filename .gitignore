@@ -141,6 +141,14 @@ node_modules/
 *.pem
 *.key
 credentials.json
+
+# === PSL app runtime (created at launch; never commit) ===
+workspace/
+inbox/
+.psl_data/
+.hermes_data/
+__pycache__/
+*.pyc
 secrets.json
 
 # === Large Binary Assets (use Git LFS instead) ===

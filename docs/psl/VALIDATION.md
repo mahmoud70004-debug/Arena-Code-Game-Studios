@@ -90,19 +90,28 @@ URL: `https://mahmoud70004-debug.github.io/Arena-Code-Game-Studios/psl/demo/`.
 ## Brand integration (visual identity)
 
 Three reference images were supplied for the studio identity. Extracted programmatically
-(no vision): all dark-themed; primary accent **orange `#ff7501`** (range `#fb6d00`–
-`#ff7701`); one square mark also shows a faint magenta (~hue 330°). Assets copied to
+(no vision): all dark-themed; primary accent **red `#ff3b30`** (range `#d92b22`–
+`#ff7a45`); one square mark also shows a faint magenta (~hue 330°). Assets copied to
 `docs/psl/demo/assets/brand/` (`banner-4k.png` 3840×2160, `mark-dark.png` 1254×1254,
-`mark-orange.png` 1254×1254).
+`mark-orange.png` 1254×1254). The brand pivoted from the initial orange to **red**
+per the latest instruction; palette and all PSL surfaces use red now (see `docs/psl/BRAND.md`).
 
-- **Landing hub** re-skinned to dark+orange (`#0b0b0b` / `#15110d` / `#ff7501`) and
-  now features all three assets (banner as hero, squares in a brand gallery) + palette swatches.
-- **HyperFrames promo** re-skinned from the Taste-dealt green to the PSL dark+orange
-  brand (backgrounds `#0c0a08`/`#15110d`, accent `#ff7501`). Contract unchanged.
+- **App interface (the current link):** `docs/psl/demo/index.html` is now a clean,
+  official-style **chat UI** (ChatGPT/Claude-like) — same file as `app/psl_ui.html`.
+  Dark (`#07080a`) + red (`#ff3b30`), smooth rounded buttons, empty-state greeting with
+  suggestion chips, attach (📎), send/**stop** toggle, **new-chat**, live polling, typing
+  indicator. The messy "explanations" landing hub was removed per request.
+- **Backend:** `app/psl_app.py` is the supplied Python, adapted for PSL (renamed Hermes→PSL,
+  `.psl_data` storage, red UI, plus `/api/stop` and `/api/new` endpoints, and a headless-safe
+  `isatty()` guard so it runs as a background service without crashing on EOF). Verified:
+  `py_compile` clean; HTML/JS pass `node --check`; the running server returns 200 for
+  `/`, `/api/state`, `/api/upload`, `/api/new`, `/api/stop` and 404 for unknown paths.
+- **HyperFrames promo** re-skinned from the Taste-dealt green to the PSL dark+red
+  brand (backgrounds `#0a0807`/`#120d0a`, accent `#ff3b30`). Contract unchanged; `lint` 0/0.
 - **Taste demo** intentionally keeps `forest-pale-lime` as a *skill showcase*; production
-  PSL UI should adopt the dark+orange brand (see `docs/psl/BRAND.md`).
-- Re-ran `plugin-cli.mjs lint` on the promo after re-skin: **0 errors, 0 warnings**
-  (GSAP still loaded, contract intact). See below.
+  PSL UI should adopt the dark+red brand (see `docs/psl/BRAND.md`).
+- On GitHub Pages the chat UI is a **static preview** (no Python backend there); it shows
+  the empty state and a "معاينة الواجهة" pill. Run `app/psl_app.py` locally for the live app.
 
 ## Honest limits
 

@@ -36,12 +36,13 @@ Validation report: [`docs/psl/VALIDATION.md`](docs/psl/VALIDATION.md) ·\nVisual
 
 ## Visual identity (brand)
 
-PSL brand = **near-black + orange**. Palette: background `#0b0b0b`, surface
-`#15110d`, ink `#f5ece4`, **accent `#ff7501`** (orange range `#fb6d00`–`#ff7701`),
-accent-2 `#fb6d00`. Three reference assets live in
+PSL brand = **near-black + red**. Palette: background `#07080a`, surface
+`#12151a`, ink `#eef2f7`, **accent `#ff3b30`** (red range `#d92b22`–`#ff7a45`),
+accent-2 `#d92b22`. Three reference assets live in
 `docs/psl/demo/assets/brand/` (a 4K YouTube banner + two square marks). The
-HyperFrames promo was re-skinned to this brand; the Taste demo keeps its dealt
-`forest-pale-lime` palette as a skill showcase. Full spec in `docs/psl/BRAND.md`.
+HyperFrames promo and the chat UI were re-skinned to this brand; the Taste demo
+keeps its dealt `forest-pale-lime` palette as a skill showcase. Full spec in
+`docs/psl/BRAND.md`.
 
 ## Hermes → PSL migration map
 

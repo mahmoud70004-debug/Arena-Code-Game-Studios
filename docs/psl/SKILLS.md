@@ -49,11 +49,11 @@ here.
 
 ## Brand palette (apply to PSL surfaces)
 
-PSL is **dark + orange** — see [`BRAND.md`](BRAND.md). Background `#0b0b0b`,
-surface `#15110d`, ink `#f5ece4`, **accent `#ff7501`**. The HyperFrames promo and
-the demo landing hub already use it. The Taste demo keeps its dealt
+PSL is **dark + red** — see [`BRAND.md`](BRAND.md). Background `#07080a`,
+surface `#12151a`, ink `#eef2f7`, **accent `#ff3b30`**. The HyperFrames promo and
+the chat UI already use it. The Taste demo keeps its dealt
 `forest-pale-lime` palette *as a demonstration of the skill*; production PSL UI
-should use the dark+orange brand.
+should use the dark+red brand.
 
 ## Hard rules (both families)
 
