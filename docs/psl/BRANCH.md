@@ -35,8 +35,25 @@ gh pr create --base main --head psl/pottsfield-studio-lab \
 ## What's in the change
 
 - `.claude/skills/hyperframes{,-cli,-registry}/`, `.claude/skills/media-use/`,
-  `.claude/skills/taste-skill/` — vendored skills (see each `UPSTREAM.md`)
+  `.claude/skills/taste-skill/`, `.claude/skills/webapp-testing/` — vendored skills
+  (see each `UPSTREAM.md`; webapp-testing added later, MIT-free Apache-2.0)
 - `PSL.md`, `docs/psl/` — identity, handover, usage guide, validation report, demos
-- `project.yaml` (`psl:` block), `README.md` (79 skills), `.claude/docs/skills-reference.md`,
+  (`demo/index.html` hub + `demo/tests/` Playwright scripts)
+- `project.yaml` (`psl:` block), `README.md` (80 skills), `.claude/docs/skills-reference.md`,
   `studio-tests/catalog.yaml` + specs — registration
-- No changes to the 74 existing skills, 49 agents, hooks, or rules.
+- No changes to the 49 agents, hooks, or rules.
+
+## Publish the demos on GitHub Pages
+
+The repo is public, so Pages can serve `docs/psl/demo/`. Enabling Pages via the
+GitHub API returned **403** (the automation token lacks `pages:write`), so enable
+it once in repo Settings:
+
+> **Settings → Pages → Build and deployment → Source: Deploy from a branch** →
+> Branch: **`arena/57222b85-arena-code-game-studios`**, folder **`/docs`** → Save.
+
+Live URL (after enable + first build):
+`https://mahmoud70004-debug.github.io/Arena-Code-Game-Studios/psl/demo/`
+
+If you would rather publish from a dedicated branch, create `psl/pottsfield-studio-lab`
+first (steps above) and point Pages at that branch's `/docs` instead.

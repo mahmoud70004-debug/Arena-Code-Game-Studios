@@ -10,7 +10,7 @@ PSL is a game-and-app development studio with two layers:
 
 | Layer | What it is | Where it lives |
 |-------|-----------|----------------|
-| **Studio layer** (this repo) | 49 coordinated agents + 79 skills for game design, architecture, stories, QA, release — plus HyperFrames video and Taste design | `.claude/agents/`, `.claude/skills/` |
+| **Studio layer** (this repo) | 49 coordinated agents + 80 skills for game design, architecture, stories, QA, release — plus HyperFrames video, Taste design, and a Playwright browser-test harness | `.claude/agents/`, `.claude/skills/` |
 | **Mobile core** (Hermes, renamed) | Python platform on Android (Pydroid 3, Python 3.13) with free-form AI chat, local web UI at `http://127.0.0.1:8765`, atomic persistence in `.hermes_data/` | Phone (Pydroid 3); spec in `docs/psl/HANDOVER.md` |
 
 The mobile core talks to TokenRouter (`https://api.tokenrouter.com/v1`, OpenAI-compatible)
@@ -27,6 +27,7 @@ package does not build on Pydroid 3). GitHub sync goes through the REST API
 | `/hyperframes-registry` | same (core set) | ~450 ready-made blocks (titles, captions, charts, transitions) |
 | `/media-use` | same (core set) | music, SFX, voiceover, images, grades for films |
 | `/taste-skill` | `Leonxlnx/taste-skill` (MIT, tasteskill 2.5.1) | anti-slop frontend design — PSL web UI, landing/company/game sites |
+| `/webapp-testing` | `anthropics/skills` (Apache-2.0) | desktop-surrogate browser test harness — drive the demos/UI headless, screenshot, read console |
 
 Usage guide: [`docs/psl/SKILLS.md`](docs/psl/SKILLS.md) ·
 Handover context: [`docs/psl/HANDOVER.md`](docs/psl/HANDOVER.md) ·

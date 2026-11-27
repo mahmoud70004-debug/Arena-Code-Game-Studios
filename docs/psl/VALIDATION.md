@@ -53,11 +53,45 @@ build time via `photos.mjs`). All code assets vendored. Total: 1,684 files, ~15 
   ran**. Browser checks (`consistency.mjs`, `check.mjs`) **NOT ASSESSED** —
   no Chrome in this sandbox (`GATE: ERROR` = browser missing, not a page defect).
 
+## Added: webapp-testing (Anthropic Playwright skill)
+
+- **Source:** `anthropics/skills` `skills/webapp-testing` (Apache-2.0). Vendored
+  into `.claude/skills/webapp-testing/` with `scripts/with_server.py` + `examples/`
+  preserved, CCGS frontmatter + PSL adapter appended.
+- **`skill-test static`: COMPLIANT** (frontmatter, ≥2 phases, PASS/CONCERNS/FAIL,
+  "May I write", next-step handoff).
+- **`with_server.py --help`: runs** (black-box helper loads).
+- **Browser runtime: NOT ASSESSED here.** `pip install playwright` works (PyPI
+  allowed) and the package imports, but `playwright install chromium` must fetch
+  the browser from `cdn.playwright.dev` — **blocked** in this sandbox (egress to
+  non-allowlisted hosts fails with SSL_ERROR_SYSCALL). So the scripts cannot run a
+  real browser here; they are written and syntax-checked, ready to run on a
+  desktop/CI.
+- **Test scripts committed:** `docs/psl/demo/tests/test_taste_demo.py` and
+  `test_hyperframes_promo.py` (both `py_compile`-clean) — they open each demo,
+  assert the key contract (Taste `data-enter`/pulse/attach; HyperFrames GSAP +
+  paused `__timelines['main']` + seek), screenshot, and print PASS/FAIL.
+
+## GitHub Pages (demo hosting)
+
+The demos live under `docs/psl/demo/` with a landing hub at
+`docs/psl/demo/index.html`. The repo is public, so Pages can serve them. Enabling
+Pages via the API returned **403** (the integration token lacks `pages:write`), so
+**enable it once in repo Settings** (one click):
+
+> Settings → Pages → Build and deployment → Source: **Deploy from a branch** →
+> Branch: **`arena/57222b85-arena-code-game-studios`**, folder **`/docs`** → Save.
+
+Then the demos are live at
+`https://mahmoud70004-debug.github.io/Arena-Code-Game-Studios/psl/demo/`.
+
 ## Honest limits
 
 Browser-dependent checks need a desktop/CI machine with Chrome/Edge/Chromium:
-HyperFrames `check` runtime + `snapshot`/`render`, Taste `consistency`/`check`.
-Everything else (structure, lint, copy, scripts, contracts) is verified here.
+HyperFrames `check` runtime + `snapshot`/`render`, Taste `consistency`/`check`,
+and the Playwright `webapp-testing` scripts. Everything else (structure, lint, copy,
+scripts, contracts, Python syntax) is verified here. GitHub Pages needs a one-time
+manual enable because the automation token can't write Pages.
 
 ## Re-verify on desktop
 
@@ -69,4 +103,8 @@ node ../../../../.claude/skills/hyperframes/scripts/plugin-cli.mjs snapshot --re
 cd ../..
 node ../../../.claude/skills/taste-skill/scripts/gate.mjs --start taste-psl-ui.html
 node ../../../.claude/skills/taste-skill/scripts/gate.mjs   # expect GATE: PASS
+
+# Playwright (needs: pip install playwright && playwright install chromium)
+python3 docs/psl/demo/tests/test_taste_demo.py
+python3 docs/psl/demo/tests/test_hyperframes_promo.py
 ```

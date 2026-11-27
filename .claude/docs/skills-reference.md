@@ -1,6 +1,6 @@
 # Available Skills (Slash Commands)
 
-79 slash commands organized by phase. Type `/` in Claude Code to access any of them.
+80 slash commands organized by phase. Type `/` in Claude Code to access any of them.
 
 ## Onboarding & Navigation
 
@@ -131,6 +131,7 @@
 | `/hyperframes-registry` | ~450 ready-made blocks/components (titles, captions, charts, transitions) — search before hand-writing any named visual |
 | `/media-use` | Get or make any media for a film — music, SFX, voiceover, images, grades — with a ledger record |
 | `/taste-skill` | Anti-slop frontend design (tasteskill 2.5.1): landing/company/game sites, PSL web UI, with a browser finish gate |
+| `/webapp-testing` | Desktop-surrogate browser test harness (Anthropic Playwright skill): drive the PSL demos / web UI headless, screenshot, read console, run E2E checks. Needs Chromium at runtime |
 
 ## Team Orchestration
 

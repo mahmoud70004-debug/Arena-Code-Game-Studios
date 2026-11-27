@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pottsfield Studio Lab — معرض العروض</title>
+<style>
+  :root{
+    --bg:#0d140d; --surface:#141d14; --ink:#e8f0e8; --muted:#9fb39f;
+    --lime:#b8e986; --line:#243024;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif;padding:48px 20px}
+  .wrap{max-width:920px;margin:0 auto}
+  h1{font-size:30px;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 32px}
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  a.card{display:block;background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:20px;text-decoration:none;color:inherit;transition:.2s}
+  a.card:hover{border-color:var(--lime);transform:translateY(-2px)}
+  a.card h2{margin:0 0 8px;font-size:19px;color:var(--lime)}
+  a.card p{margin:0;color:var(--muted);font-size:14px}
+  .pill{display:inline-block;font-size:12px;color:var(--lime);
+    border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:12px}
+  .identity{margin-top:40px;background:var(--surface);border:1px dashed var(--line);
+    border-radius:14px;padding:22px}
+  .identity h2{margin:0 0 8px;font-size:18px}
+  .identity p{margin:0;color:var(--muted);font-size:14px}
+  .placeholder{margin-top:14px;display:flex;gap:14px;flex-wrap:wrap}
+  .ph{width:160px;height:96px;border-radius:10px;border:1px solid var(--line);
+    background:repeating-linear-gradient(45deg,#162016,#162016 10px,#1b281b 10px,#1b281b 20px);
+    display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+  footer{margin-top:40px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="pill">PSL · Pottsfield Studio Lab</span>
+  <h1>معرض عروض المهارات</h1>
+  <p class="sub">عروض المهارات التي أُضيفت من GitHub: Taste-Skill و HyperFrames، مع مهارة اختبار المتصفح (Playwright).</p>
+
+  <div class="grid">
+    <a class="card" href="taste-psl-ui.html">
+      <h2>Taste — واجهة PSL</h2>
+      <p>واجهة ويب RTL عربية مستوحاة من Taste-Skill (palette: forest-pale-lime، type: instrument). ثلاث شاشات + زر إرفاق.</p>
+    </a>
+    <a class="card" href="hyperframes-psl-promo/index.html">
+      <h2>HyperFrames — فيلم إطلاق 12s</h2>
+      <p>فيلم HTML→MP4 متوافق مع عقد HyperFrames: 3 مشاهد، 1920×1080، خطوط زمنية متوقفة وقابلة للبحث.</p>
+    </a>
+  </div>
+
+  <div class="identity">
+    <h2>الهوية البصرية (قيد الإضافة)</h2>
+    <p>الصورتان الخاصتان بالهوية ستُضافان هنا لاحقًا من قِبلك. حتى ذلك الحين، العروض تستخدم اللوحة المرجعية فقط.</p>
+    <div class="placeholder">
+      <div class="ph">شعار / Logo</div>
+      <div class="ph">عنصر بصري / Visual</div>
+    </div>
+  </div>
+
+  <footer>مُنشأ عبر مهارات GitHub المُضافة إلى المستودع. للاختبار في متصفح حقيقي شغّل سكربتات Playwright في <code>tests/</code>.</footer>
+</div>
+</body>
+</html>

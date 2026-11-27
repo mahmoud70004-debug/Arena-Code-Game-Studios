@@ -12,6 +12,7 @@ Each skill's `SKILL.md` carries its own contract; this file is the PSL map.
 | A title, caption skin, chart card, transition, overlay | `/hyperframes-registry` | ~450 editable blocks; search before hand-writing |
 | Music, SFX, voiceover, images, color grade | `/media-use` | Resolves media to local files with a ledger |
 | PSL web UI, landing/company/game site, "looks AI-made" fix | `/taste-skill` | Anti-slop frontend design + finish gate |
+| Open a demo/UI in a real browser, screenshot, read console, run E2E | `/webapp-testing` | Desktop-surrogate Playwright harness; the browser this sandbox lacks |
 
 ## PSL workflows
 
@@ -36,6 +37,15 @@ Demo: [`demo/hyperframes-psl-promo/`](demo/hyperframes-psl-promo/).
 `/hyperframes` (launch type) + `/hyperframes-registry` (title/caption blocks) +
 `/media-use` (music/SFX/voice) + `/taste-skill` (the landing page the trailer
 points to). Registry queries are in English even for Arabic films.
+
+### 4. Browser test of the demos / web UI (`/webapp-testing`)
+After authoring a demo or the PSL web UI, drive it headless with Playwright:
+screenshot, capture console errors, assert the contract. The two committed scripts
+(`demo/tests/test_taste_demo.py`, `test_hyperframes_promo.py`) do exactly this and
+print `PASS`/`FAIL`. Needs `pip install playwright && playwright install chromium`
+on a desktop/CI — the sandbox blocks the browser download, so it runs where a
+browser exists. This is the closest thing to "testing as on a desktop" available
+here.
 
 ## Hard rules (both families)
 
