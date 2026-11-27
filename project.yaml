@@ -7,6 +7,24 @@ framework:
   version: 1.2.0
   last_upgraded: 2026-10-19
 
+# Pottsfield Studio Lab (PSL) — formerly Hermes Studio. See PSL.md.
+psl:
+  name: Pottsfield Studio Lab
+  short_name: PSL
+  former_name: Hermes Studio
+  legacy_alias: hermes
+  studio_layer: this repo (49 agents, 79 skills)
+  mobile_core:
+    platform: Android / Pydroid 3 (Python 3.13)
+    dependencies: stdlib + httpx only (openai package banned — fails to build on Pydroid 3)
+    provider: TokenRouter (https://api.tokenrouter.com/v1)
+    default_model: deepseek/deepseek-v4.1-flash-1017-free
+    web_ui: http://127.0.0.1:8765
+    data_dir: .psl_data (legacy .hermes_data still read)
+  skills:
+    video: [hyperframes, hyperframes-cli, hyperframes-registry, media-use]
+    design: [taste-skill]
+
 # NOTE: this template ships with no `modes:` block, and the six knobs below must
 # never be added to one.
 #

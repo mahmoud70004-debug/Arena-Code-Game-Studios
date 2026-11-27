@@ -1,6 +1,6 @@
 # Available Skills (Slash Commands)
 
-74 slash commands organized by phase. Type `/` in Claude Code to access any of them.
+79 slash commands organized by phase. Type `/` in Claude Code to access any of them.
 
 ## Onboarding & Navigation
 
@@ -121,6 +121,16 @@
 | `/vertical-slice` | Pre-Production validation — production-quality end-to-end build before committing to Production (Phase 4) |
 | `/onboard` | Generate contextual onboarding document for a new contributor or agent |
 | `/localize` | Localization workflow: string extraction, validation, translation readiness |
+
+## Video & Frontend Design (PSL — Pottsfield Studio Lab)
+
+| Command | Purpose |
+|---------|---------|
+| `/hyperframes` | Entry point for any video with HyperFrames (HTML → deterministic MP4): launch films, explainers, trailers, captions. Holds the render contract and work loop |
+| `/hyperframes-cli` | CLI by job — scaffold, check, snapshot, preview, render, timeline edits, project history |
+| `/hyperframes-registry` | ~450 ready-made blocks/components (titles, captions, charts, transitions) — search before hand-writing any named visual |
+| `/media-use` | Get or make any media for a film — music, SFX, voiceover, images, grades — with a ledger record |
+| `/taste-skill` | Anti-slop frontend design (tasteskill 2.5.1): landing/company/game sites, PSL web UI, with a browser finish gate |
 
 ## Team Orchestration
 

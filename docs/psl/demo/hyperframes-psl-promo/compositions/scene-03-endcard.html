@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0f1f10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #scene-03-mark {
+      color: #c6f19d;
+      font-family: sans-serif;
+      font-size: 96px;
+      font-weight: 700;
+      text-align: center;
+    }
+    #scene-03-cta {
+      display: inline-block;
+      background: #c6f19d;
+      color: #0f1f10;
+      font-family: sans-serif;
+      font-size: 44px;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 20px 56px;
+      margin-top: 32px;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-03" data-width="1920" data-height="1080">
+    <div style="text-align: center">
+      <div id="scene-03-mark" class="clip" data-start="0.2" data-duration="3.4" data-var-text="brand">Pottsfield Studio Lab</div>
+      <div><span id="scene-03-cta" class="clip" data-start="1.0" data-duration="2.6" data-var-text="cta">ابدأ البناء</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#scene-03-mark",
+      { opacity: 0, scale: 0.92 },
+      { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" },
+      0.2,
+    );
+    tl.fromTo(
+      "#scene-03-cta",
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+      1.0,
+    );
+    window.__timelines["scene-03"] = tl;
+  </script>
+</template>

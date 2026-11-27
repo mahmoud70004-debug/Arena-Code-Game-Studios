@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #162a17;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #scene-02-panel {
+      width: 1200px;
+      background: #0f1f10;
+      border: 2px solid #2a452b;
+      border-radius: 24px;
+      padding: 40px;
+    }
+    #scene-02-user {
+      background: #1c351d;
+      color: #ffffff;
+      font-family: sans-serif;
+      font-size: 36px;
+      border-radius: 16px;
+      padding: 20px 28px;
+      margin-bottom: 20px;
+    }
+    #scene-02-ai {
+      color: #c9d6c9;
+      font-family: sans-serif;
+      font-size: 36px;
+      border: 2px solid #2a452b;
+      border-radius: 16px;
+      padding: 20px 28px;
+    }
+    #scene-02-ai code {
+      color: #c6f19d;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-02" data-width="1920" data-height="1080">
+    <div id="scene-02-panel">
+      <div id="scene-02-user" class="clip" data-start="0.2" data-duration="3.4">أضف شاشة خريطة لمستوى الغابة</div>
+      <div id="scene-02-ai" class="clip" data-start="1.4" data-duration="2.2">تم. أنشأت <code>workspace/map_forest.tscn</code></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#scene-02-user",
+      { opacity: 0, x: -40 },
+      { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" },
+      0.2,
+    );
+    tl.fromTo(
+      "#scene-02-ai",
+      { opacity: 0, x: 40 },
+      { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" },
+      1.4,
+    );
+    window.__timelines["scene-02"] = tl;
+  </script>
+</template>

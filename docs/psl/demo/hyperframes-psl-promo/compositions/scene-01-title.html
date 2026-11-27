@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0f1f10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #scene-01-mark {
+      color: #c6f19d;
+      font-family: sans-serif;
+      font-size: 120px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    #scene-01-sub {
+      color: #ffffff;
+      font-family: sans-serif;
+      font-size: 44px;
+      text-align: center;
+      margin-top: 16px;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-01" data-width="1920" data-height="1080">
+    <div>
+      <div id="scene-01-mark" class="clip" data-start="0.3" data-duration="3.2" data-var-text="brand">Pottsfield Studio Lab</div>
+      <div id="scene-01-sub" class="clip" data-start="1.2" data-duration="2.4">سابقًا Hermes Studio — الآن PSL</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#scene-01-mark",
+      { opacity: 0, filter: "blur(10px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power4.out" },
+      0.3,
+    );
+    tl.fromTo(
+      "#scene-01-sub",
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+      1.2,
+    );
+    window.__timelines["scene-01"] = tl;
+  </script>
+</template>

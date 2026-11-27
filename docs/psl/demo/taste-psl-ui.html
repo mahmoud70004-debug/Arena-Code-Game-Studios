@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Pottsfield Studio Lab: واجهة العمل</title>
+<!--
+  Taste-Skill demo (tasteskill 2.5.1, vendored from Leonxlnx/taste-skill).
+  Page kind: software (PSL web UI). Palette dealt by start.mjs for devtool:
+  forest-pale-lime (bg #0f1f10, surface #162a17, ink #ffffff, accent #c6f19d).
+  Type dealt: instrument (Instrument Sans + DM Mono); Arabic text falls back to
+  the system Arabic stack. House rules applied: one section per screen, equal
+  edges, real product UI, hero entrance (data-enter), one dealt moment (live
+  status pulse), hover/press micro-interactions, no captions under visuals.
+-->
+<style>
+  :root{
+    --bg:#0f1f10; --surface:#162a17; --surface-2:#1c351d;
+    --ink:#ffffff; --ink-dim:#c9d6c9; --accent:#c6f19d; --accent-ink:#0f1f10;
+    --line:#2a452b; --radius:14px;
+    --font:"Instrument Sans","Segoe UI",system-ui,"Noto Sans Arabic",sans-serif;
+    --mono:"DM Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.6}
+  .wrap{max-width:1120px;margin:0 auto;padding-inline:24px}
+  section{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:48px}
+  h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:500;letter-spacing:-.02em;line-height:1.15;margin:0 0 16px}
+  h2{font-size:clamp(1.4rem,3.4vw,2rem);font-weight:500;margin:0 0 12px}
+  p.lede{color:var(--ink-dim);max-width:56ch;margin:0 0 24px}
+  [data-enter]{opacity:0;transform:translateY(14px);animation:enter .7s cubic-bezier(.22,1,.36,1) forwards}
+  @keyframes enter{to{opacity:1;transform:none}}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);
+    border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:500;cursor:pointer;
+    transition:transform .18s ease,background .18s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(1px) scale(.99)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+    transition:transform .2s ease,border-color .2s ease}
+  .card:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .status{display:inline-flex;align-items:center;gap:8px;color:var(--ink-dim);font-size:.9rem}
+  .pulse{width:9px;height:9px;border-radius:50%;background:var(--accent);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .chat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .msg{padding:10px 14px;border-radius:12px;margin-block:8px;max-width:85%}
+  .msg.user{background:var(--surface-2);margin-inline-start:auto}
+  .msg.ai{background:transparent;border:1px solid var(--line)}
+  .composer{display:flex;gap:8px;margin-top:12px}
+  .composer input{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:999px;
+    color:var(--ink);padding:12px 16px;font:inherit}
+  .composer input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);
+    color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .15s ease}
+  .icon-btn:hover{transform:translateY(-1px)}
+  .icon-btn:active{transform:scale(.96)}
+  .files{list-style:none;margin:0;padding:0}
+  .files li{display:flex;justify-content:space-between;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+  .files code{font-family:var(--mono);font-size:.85em;color:var(--accent)}
+  .files span{color:var(--ink-dim);font-size:.9rem}
+  a{color:var(--accent);text-underline-offset:3px}
+  footer{padding:24px 0 40px;color:var(--ink-dim);font-size:.85rem}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+  <!-- Screen 1: hero alone -->
+  <section aria-label="مقدمة">
+    <div class="wrap">
+      <p class="status"><span class="pulse" aria-hidden="true"></span> النموذج متصل: DeepSeek عبر TokenRouter</p>
+      <h1 data-enter>ابنِ لعبتك وتطبيقك من هاتفك، بحوار حرّ بلا أوامر.</h1>
+      <p class="lede" data-enter>Pottsfield Studio Lab (PSL)، سابقًا Hermes Studio، منصة تطوير شخصية تعمل على أندرويد عبر Pydroid 3، مع واجهة ويب محلية وحفظ ذري مستمر للذاكرة والملفات.</p>
+      <p data-enter><a class="btn" href="#chat">ابدأ المحادثة</a></p>
+    </div>
+  </section>
+
+  <!-- Screen 2: the real product UI -->
+  <section id="chat" aria-label="المحادثة">
+    <div class="wrap">
+      <h2>المحادثة</h2>
+      <p class="lede">اكتب بلغة طبيعية؛ النموذج يقرأ الملفات ويشغّل الاختبارات ويردّ مباشرة.</p>
+      <div class="chat">
+        <div class="msg user">أضف شاشة خريطة لمستوى الغابة</div>
+        <div class="msg ai">تم. أنشأت <code>workspace/map_forest.tscn</code> وربطتها بالخريطة الحالية. هل أضيف نقاط حفظ؟</div>
+        <div class="composer">
+          <input type="text" placeholder="اكتب رسالتك…" aria-label="رسالة جديدة">
+          <button class="icon-btn" aria-label="إرفاق صورة أو ملف">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21.4 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          </button>
+          <button class="btn" type="button">إرسال</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 3: workspace -->
+  <section aria-label="مساحة العمل">
+    <div class="wrap">
+      <h2>مساحة العمل</h2>
+      <p class="lede">ملفات مشروعك داخل <code>workspace/</code> معزولة وآمنة؛ كل تعديل يُحفظ ذريًا.</p>
+      <div class="grid">
+        <div class="card">
+          <h2>الملفات</h2>
+          <ul class="files">
+            <li><code>workspace/game.gd</code><span>معدّل الآن</span></li>
+            <li><code>workspace/map_forest.tscn</code><span>جديد</span></li>
+            <li><code>inbox/screenshot.png</code><span>مرفق</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>الحالة</h2>
+          <ul class="files">
+            <li><code>.psl_data/state.json</code><span>محفوظ</span></li>
+            <li><code>.psl_data/memory.md</code><span>مضغوط تلقائيًا</span></li>
+            <li><code>GitHub</code><span>مزامنة عبر REST API</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">Pottsfield Studio Lab، سابقًا Hermes Studio. الصور المرجعية مرخّصة وتُذكر في هذا السطر فقط.</div>
+  </footer>
+</body>
+</html>
