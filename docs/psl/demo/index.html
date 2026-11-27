@@ -6,61 +6,108 @@
 <title>Pottsfield Studio Lab — معرض العروض</title>
 <style>
   :root{
-    --bg:#0d140d; --surface:#141d14; --ink:#e8f0e8; --muted:#9fb39f;
-    --lime:#b8e986; --line:#243024;
+    --bg:#0b0b0b; --surface:#15110d; --surface-2:#1c1712;
+    --ink:#f5ece4; --muted:#b9a99c; --line:#2a211a;
+    --accent:#ff7501; --accent-2:#fb6d00;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
-    font:16px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif;padding:48px 20px}
-  .wrap{max-width:920px;margin:0 auto}
-  h1{font-size:30px;margin:0 0 6px}
-  .sub{color:var(--muted);margin:0 0 32px}
+    font:16px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif;padding:0 0 48px}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  /* hero banner */
+  .hero{position:relative;height:300px;background:#000;overflow:hidden;border-bottom:2px solid var(--accent)}
+  .hero img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;opacity:.92}
+  .hero-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.85))}
+  .hero-text{position:absolute;inset:auto 0 0 0;padding:24px 28px}
+  .hero-text .pill{display:inline-block;font-size:12px;color:#0b0b0b;background:var(--accent);
+    border-radius:999px;padding:3px 12px;font-weight:700;margin-bottom:8px}
+  .hero-text h1{margin:0;font-size:30px;letter-spacing:.01em}
+  .hero-text p{margin:4px 0 0;color:var(--muted);font-size:14px}
+
+  h2.section{font-size:20px;margin:40px 0 14px}
+  .sub{color:var(--muted);margin:0 0 22px;font-size:14px}
+
   .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
   a.card{display:block;background:var(--surface);border:1px solid var(--line);
-    border-radius:14px;padding:20px;text-decoration:none;color:inherit;transition:.2s}
-  a.card:hover{border-color:var(--lime);transform:translateY(-2px)}
-  a.card h2{margin:0 0 8px;font-size:19px;color:var(--lime)}
+    border-radius:14px;padding:20px;transition:.2s}
+  a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  a.card h3{margin:0 0 8px;font-size:18px;color:var(--accent)}
   a.card p{margin:0;color:var(--muted);font-size:14px}
-  .pill{display:inline-block;font-size:12px;color:var(--lime);
-    border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:12px}
-  .identity{margin-top:40px;background:var(--surface);border:1px dashed var(--line);
-    border-radius:14px;padding:22px}
-  .identity h2{margin:0 0 8px;font-size:18px}
-  .identity p{margin:0;color:var(--muted);font-size:14px}
-  .placeholder{margin-top:14px;display:flex;gap:14px;flex-wrap:wrap}
-  .ph{width:160px;height:96px;border-radius:10px;border:1px solid var(--line);
-    background:repeating-linear-gradient(45deg,#162016,#162016 10px,#1b281b 10px,#1b281b 20px);
-    display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
-  footer{margin-top:40px;color:var(--muted);font-size:13px}
+
+  /* brand gallery */
+  .gallery{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start}
+  figure.brand{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  figure.brand.banner{grid-column:1/-1}
+  figure.brand img{display:block;width:100%;background:#000}
+  figure.brand figcaption{padding:14px 16px;color:var(--muted);font-size:13px}
+  figure.brand figcaption b{color:var(--ink);display:block;margin-bottom:4px;font-size:14px}
+
+  .swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .sw{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
+    border-radius:10px;padding:8px 12px;font-size:13px;color:var(--muted)}
+  .sw i{width:18px;height:18px;border-radius:5px;display:inline-block;border:1px solid #00000055}
+
+  footer{margin-top:46px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+  code{background:var(--surface-2);padding:1px 6px;border-radius:5px;color:var(--accent)}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <span class="pill">PSL · Pottsfield Studio Lab</span>
-  <h1>معرض عروض المهارات</h1>
-  <p class="sub">عروض المهارات التي أُضيفت من GitHub: Taste-Skill و HyperFrames، مع مهارة اختبار المتصفح (Playwright).</p>
-
-  <div class="grid">
-    <a class="card" href="taste-psl-ui.html">
-      <h2>Taste — واجهة PSL</h2>
-      <p>واجهة ويب RTL عربية مستوحاة من Taste-Skill (palette: forest-pale-lime، type: instrument). ثلاث شاشات + زر إرفاق.</p>
-    </a>
-    <a class="card" href="hyperframes-psl-promo/index.html">
-      <h2>HyperFrames — فيلم إطلاق 12s</h2>
-      <p>فيلم HTML→MP4 متوافق مع عقد HyperFrames: 3 مشاهد، 1920×1080، خطوط زمنية متوقفة وقابلة للبحث.</p>
-    </a>
-  </div>
-
-  <div class="identity">
-    <h2>الهوية البصرية (قيد الإضافة)</h2>
-    <p>الصورتان الخاصتان بالهوية ستُضافان هنا لاحقًا من قِبلك. حتى ذلك الحين، العروض تستخدم اللوحة المرجعية فقط.</p>
-    <div class="placeholder">
-      <div class="ph">شعار / Logo</div>
-      <div class="ph">عنصر بصري / Visual</div>
+  <header class="hero">
+    <img src="assets/brand/banner-4k.png" alt="Pottsfield Studio Lab — بانر يوتيوب 4K" />
+    <div class="hero-veil"></div>
+    <div class="hero-text">
+      <span class="pill">PSL · Pottsfield Studio Lab</span>
+      <h1>معرض عروض المهارات</h1>
+      <p>عروض المهارات المُضافة من GitHub: Taste-Skill و HyperFrames، مع مهارة اختبار المتصفح (Playwright).</p>
     </div>
-  </div>
+  </header>
 
-  <footer>مُنشأ عبر مهارات GitHub المُضافة إلى المستودع. للاختبار في متصفح حقيقي شغّل سكربتات Playwright في <code>tests/</code>.</footer>
-</div>
+  <div class="wrap">
+    <h2 class="section">العروض التفاعلية</h2>
+    <p class="sub">كل عرض منشور على GitHub Pages ومفتوح في متصفح حقيقي.</p>
+    <div class="grid">
+      <a class="card" href="taste-psl-ui.html">
+        <h3>Taste — واجهة PSL</h3>
+        <p>واجهة ويب RTL عربية (عرض لمهارة Taste بـ forest-pale-lime). ثلاث شاشات + زر إرفاق.</p>
+      </a>
+      <a class="card" href="hyperframes-psl-promo/index.html">
+        <h3>HyperFrames — فيلم إطلاق 12s</h3>
+        <p>فيلم HTML→MP4 متوافق مع عقد HyperFrames: 3 مشاهد، 1920×1080، بألوان هوية PSL (داكن + برتقالي).</p>
+      </a>
+    </div>
+
+    <h2 class="section">الهوية البصرية للاستوديو</h2>
+    <p class="sub">الأصول المرجعية الثلاث التي رفعتها — خلفيات داكنة بلمسة برتقالية <code>#ff7501</code>.</p>
+    <div class="gallery">
+      <figure class="brand banner">
+        <img src="assets/brand/banner-4k.png" alt="بانر يوتيوب 4K" />
+        <figcaption><b>بانر يوتيوب 4K (16:9)</b> 3840×2160 — خلفية داكنة شبه سوداء ولمسة برتقالية. مناسب كرأس للصفحات والفيديو.</figcaption>
+      </figure>
+      <figure class="brand">
+        <img src="assets/brand/mark-dark.png" alt="علامة مربعة داكنة" />
+        <figcaption><b>علامة / شعار (مربع)</b> 1254×1254 — خلفية داكنة بلمسة برتقالية/قرمزية خفيفة.</figcaption>
+      </figure>
+      <figure class="brand">
+        <img src="assets/brand/mark-orange.png" alt="عنصر بصري برتقالي مربع" />
+        <figcaption><b>عنصر بصري (مربع)</b> 1254×1254 — لمسة برتقالية بارزة على خلفية داكنة.</figcaption>
+      </figure>
+    </div>
+
+    <div class="swatches">
+      <span class="sw"><i style="background:#0b0b0b"></i> خلفية #0b0b0b</span>
+      <span class="sw"><i style="background:#15110d"></i> سطح #15110d</span>
+      <span class="sw"><i style="background:#ff7501"></i> لمسة #ff7501</span>
+      <span class="sw"><i style="background:#fb6d00"></i> لمسة 2 #fb6d00</span>
+      <span class="sw"><i style="background:#f5ece4"></i> نص #f5ece4</span>
+    </div>
+
+    <footer>
+      مُنشأ عبر مهارات GitHub المُضافة إلى المستودع. العروض منشورة على
+      <code>github.io</code>. للاختبار في متصفح حقيقي شغّل سكربتات Playwright في
+      <code>tests/</code>. الهوية البصرية من أصولك المرجعية الثلاث.
+    </footer>
+  </div>
 </body>
 </html>

@@ -1,4 +1,4 @@
-# PSL Validation Report — HyperFrames & Taste-Skill
+# PSL Validation Report — HyperFrames, Taste-Skill, webapp-testing
 
 Date: 2026-11-27 · Environment: sandbox (Node v22.22.3, Python 3.11, **no Chrome/Chromium**)
 
@@ -11,6 +11,7 @@ Date: 2026-11-27 · Environment: sandbox (Node v22.22.3, Python 3.11, **no Chrom
 | `/hyperframes-registry` | same, `skills/hyperframes-registry` | `b4f47ce` | Apache-2.0 | 14 |
 | `/media-use` | same, `skills/media-use` | `b4f47ce` | Apache-2.0 | 118 |
 | `/taste-skill` | `Leonxlnx/taste-skill` `skills/taste-skill` (tasteskill 2.5.1) | `952435f` | MIT | 1,481 |
+| `/webapp-testing` | `anthropics/skills` `skills/webapp-testing` | `main` tip | Apache-2.0 | 6 |
 
 Excluded (documented in each `UPSTREAM.md`): HyperFrames showcase HTML/fonts and
 media-use SFX binaries; Taste raster demo photos (151 files, ~26 MB — fetched at
@@ -77,13 +78,31 @@ build time via `photos.mjs`). All code assets vendored. Total: 1,684 files, ~15 
 The demos live under `docs/psl/demo/` with a landing hub at
 `docs/psl/demo/index.html`. The repo is public, so Pages can serve them. Enabling
 Pages via the API returned **403** (the integration token lacks `pages:write`), so
-**enable it once in repo Settings** (one click):
+it was **enabled manually in repo Settings** (one click):
 
 > Settings → Pages → Build and deployment → Source: **Deploy from a branch** →
 > Branch: **`arena/57222b85-arena-code-game-studios`**, folder **`/docs`** → Save.
 
-Then the demos are live at
-`https://mahmoud70004-debug.github.io/Arena-Code-Game-Studios/psl/demo/`.
+**Tested live on 2026-11-27:** `fetch` of the landing page returned HTTP 200 with
+the rendered Arabic hub ("معرض عروض المهارات") and correct links to both demos.
+URL: `https://mahmoud70004-debug.github.io/Arena-Code-Game-Studios/psl/demo/`.
+
+## Brand integration (visual identity)
+
+Three reference images were supplied for the studio identity. Extracted programmatically
+(no vision): all dark-themed; primary accent **orange `#ff7501`** (range `#fb6d00`–
+`#ff7701`); one square mark also shows a faint magenta (~hue 330°). Assets copied to
+`docs/psl/demo/assets/brand/` (`banner-4k.png` 3840×2160, `mark-dark.png` 1254×1254,
+`mark-orange.png` 1254×1254).
+
+- **Landing hub** re-skinned to dark+orange (`#0b0b0b` / `#15110d` / `#ff7501`) and
+  now features all three assets (banner as hero, squares in a brand gallery) + palette swatches.
+- **HyperFrames promo** re-skinned from the Taste-dealt green to the PSL dark+orange
+  brand (backgrounds `#0c0a08`/`#15110d`, accent `#ff7501`). Contract unchanged.
+- **Taste demo** intentionally keeps `forest-pale-lime` as a *skill showcase*; production
+  PSL UI should adopt the dark+orange brand (see `docs/psl/BRAND.md`).
+- Re-ran `plugin-cli.mjs lint` on the promo after re-skin: **0 errors, 0 warnings**
+  (GSAP still loaded, contract intact). See below.
 
 ## Honest limits
 

@@ -47,6 +47,14 @@ on a desktop/CI — the sandbox blocks the browser download, so it runs where a
 browser exists. This is the closest thing to "testing as on a desktop" available
 here.
 
+## Brand palette (apply to PSL surfaces)
+
+PSL is **dark + orange** — see [`BRAND.md`](BRAND.md). Background `#0b0b0b`,
+surface `#15110d`, ink `#f5ece4`, **accent `#ff7501`**. The HyperFrames promo and
+the demo landing hub already use it. The Taste demo keeps its dealt
+`forest-pale-lime` palette *as a demonstration of the skill*; production PSL UI
+should use the dark+orange brand.
+
 ## Hard rules (both families)
 
 - **Ask before writing:** "May I write this to [filepath]?" — every skill, every time.
